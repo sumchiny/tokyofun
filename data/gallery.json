@@ -1,0 +1,12 @@
+{
+  "title": "Japan life",
+  "subtitle": "每日更新",
+  "photos": [
+    {
+      "url": "images/sample.jpg",
+      "title": "Welcome to Japan life",
+      "date": "2025-10-04",
+      "caption": "示例图片。登录 /admin 后可以删除或新增更多照片。"
+    }
+  ]
+}

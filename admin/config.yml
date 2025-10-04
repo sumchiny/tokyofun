@@ -1,0 +1,37 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+publish_mode: editorial_workflow
+
+locale: "zh_CN"
+site_url: "/"
+
+collections:
+  - name: "gallery"
+    label: "相册"
+    label_singular: "照片"
+    extension: "json"
+    format: "json"
+    delete: true
+    editor:
+      preview: false
+    files:
+      - file: "data/gallery.json"
+        label: "照片列表"
+        name: "gallery"
+        fields:
+          - { label: "站点标题（可改）", name: "title", widget: "string", default: "Japan life", hint: "首页顶部标题", required: false }
+          - { label: "副标题（可改）", name: "subtitle", widget: "string", default: "每日更新", hint: "首页副标题", required: false }
+          - label: "照片"
+            name: "photos"
+            widget: "list"
+            summary: "{{fields.title}} — {{fields.date}}"
+            fields:
+              - { label: "图片文件", name: "url", widget: "image", choose_url: true }
+              - { label: "标题", name: "title", widget: "string", required: false }
+              - { label: "日期", name: "date", widget: "datetime", format: "YYYY-MM-DD", time_format: false, required: false }
+              - { label: "说明文字", name: "caption", widget: "text", required: false }
